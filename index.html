@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conditional Practice</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+      }
+      .app {
+        width: 95%;
+        max-width: 480px;
+        background: #020617;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      }
+      h1 {
+        text-align: center;
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .card {
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .question {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .options {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        cursor: pointer;
+      }
+      .option:hover {
+        background: #1e293b;
+      }
+      .correct {
+        background: #166534;
+        border-color: #22c55e;
+      }
+      .wrong {
+        background: #7f1d1d;
+        border-color: #ef4444;
+      }
+      .btn {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        display: none;
+      }
+      .footer {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #cbd5f5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <h1>Conditional Sentence Practice</h1>
+
+      <div class="card">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button class="btn" id="nextBtn">Next</button>
+      </div>
+
+      <div class="footer">
+        Question <span id="current">1</span> / <span id="total"></span>
+      </div>
+    </div>
+
+    <script>
+      const quiz = [
+        {
+          q: "61. He would have been arrested, if he — to leave the country.",
+          o: ["would try", "could be", "must be", "had tried"],
+          a: 3,
+        },
+        {
+          q: "62. She — to death last night if a passer-by had not seen the flames in the downstairs room.",
+          o: [
+            "will be burned",
+            "had burned",
+            "burned",
+            "would have burned",
+            "would have been burned",
+          ],
+          a: 4,
+        },
+        {
+          q: "63. He would not have joined the army if he — that they would send him abroad.",
+          o: ["would know", "had known", "was knowing", "knew"],
+          a: 1,
+        },
+        {
+          q: "64. If he had tried to leave the country, he — stopped at the frontier.",
+          o: ["would have", "may have", "will have", "would have been"],
+          a: 3,
+        },
+        {
+          q: "65. If you had brushed your teeth carefully, you — fewer cavities.",
+          o: ["would have had", "would have", "would had", "will have"],
+          a: 0,
+        },
+        {
+          q: "66. — better, the team would have been able to defeat the opponent.",
+          o: ["If it prepares", "If prepares", "Preparing", "Had it prepared"],
+          a: 3,
+        },
+        {
+          q: "67. What would have happened if — ?",
+          o: [
+            "The bridge is broken",
+            "The bridge would break",
+            "The bridge had broken",
+            "The bridge had been broken",
+          ],
+          a: 2,
+        },
+        {
+          q: "68. If I had known Rifat was coming —.",
+          o: [
+            "I would go to the station",
+            "I would have gone to the station",
+            "I had gone to the station",
+            "I would be going to the station",
+          ],
+          a: 1,
+        },
+        {
+          q: "69. If I had known you were coming —.",
+          o: [
+            "I would go to the station",
+            "I would have gone to the station",
+            "I had gone to the station",
+            "I would be going to the station",
+          ],
+          a: 1,
+        },
+        {
+          q: "70. He would have been able to pass the admission test if he —.",
+          o: [
+            "studied more",
+            "had studied more",
+            "studies more",
+            "would study more",
+          ],
+          a: 1,
+        },
+        {
+          q: "71. No one would have ———.",
+          o: [
+            "attended the lecture if you",
+            "told",
+            "the truth about the",
+            "guest speaker",
+          ],
+          a: 1,
+        },
+        {
+          q: "72. Had I been rich, I (help) — her.",
+          o: [
+            "would have help",
+            "will help",
+            "would have helped",
+            "will have helped",
+          ],
+          a: 2,
+        },
+        {
+          q: "73. —, I’m sure he would have eaten it.",
+          o: [
+            "Unless he had been hungry",
+            "Had he not been hungry",
+            "As if he had been hungry",
+            "Had he been hungry",
+          ],
+          a: 3,
+        },
+        {
+          q: "74. —, he would have signed his name in the corner.",
+          o: [
+            "If he painted that picture",
+            "If he paints that picture",
+            "If he had painted that picture",
+            "If he would have painted that picture",
+          ],
+          a: 2,
+        },
+        {
+          q: "75. If I had not intervened at the right moment, Jim — arrested.",
+          o: [
+            "may have been",
+            "can have been",
+            "might have been",
+            "could have",
+          ],
+          a: 2,
+        },
+        {
+          q: "76. If they had left already, he (call) — us.",
+          o: [
+            "is calling",
+            "could call",
+            "would have called",
+            "all of these",
+            "none of these",
+          ],
+          a: 2,
+        },
+        {
+          q: "77. Shahin would never have taken the job if — what great demands it would make on his time.",
+          o: [
+            "he knew",
+            "he had been knowing",
+            "he had known",
+            "he was knowing",
+          ],
+          a: 2,
+        },
+        {
+          q: "78. If Napoleon had not invaded Russia, he — the rest of Europe.",
+          o: [
+            "had conquered",
+            "would conquered",
+            "would have conquered",
+            "conquered",
+          ],
+          a: 2,
+        },
+        {
+          q: "79. Had I been in your situation, — the offer.",
+          o: [
+            "I would not accept",
+            "I would accept",
+            "I had accepted",
+            "I would have accepted",
+          ],
+          a: 3,
+        },
+        {
+          q: "80. If the driver had been more careful, the accident —.",
+          o: [
+            "would be averted",
+            "might be averted",
+            "would have been averted",
+            "would have averted",
+          ],
+          a: 2,
+        },
+        {
+          q: "81. Had I been in your shoes, — the job.",
+          o: [
+            "I would not accept",
+            "I would accept",
+            "I had accepted",
+            "I would have gone for",
+          ],
+          a: 3,
+        },
+        {
+          q: "82. Had I been a millionaire, I — hospital.",
+          o: [
+            "established",
+            "would have established",
+            "would established",
+            "would have been established",
+          ],
+          a: 1,
+        },
+        {
+          q: "83. —, I would have been able to read for a while before bedtime.",
+          o: [
+            "If the room was brighter",
+            "If the room would have been brighter",
+            "If the room could have been brighter",
+            "If the room had been brighter",
+          ],
+          a: 3,
+        },
+        {
+          q: "84. Which is the correct conditional sentence?",
+          o: [
+            "If you had played well, you would have won",
+            "If you played well, you would have won",
+            "If you had played well, you would win",
+            "Had you played well, you would win",
+          ],
+          a: 0,
+        },
+        {
+          q: "85. If I — a bird, I would have flown in the sky.",
+          o: ["become", "was", "were", "had"],
+          a: 2,
+        },
+        {
+          q: "86. If I — millionaire, I would have removed poverty.",
+          o: ["become", "was", "were", "had"],
+          a: 2,
+        },
+        {
+          q: "87. If I — you, I would not have done this.",
+          o: ["was", "am", "were", "are"],
+          a: 2,
+        },
+        {
+          q: "88. If you had invited me —.",
+          o: ["I would go", "I might go", "I would have gone", "I had gone"],
+          a: 2,
+        },
+        {
+          q: "89. Choose the right sentence.",
+          o: [
+            "If you run in the rain, you may be catch cold",
+            "If you run in the rain, you may have caught cold",
+            "If you run in the rain, you will catch cold",
+            "If you run in the rain, you will be catching cold",
+          ],
+          a: 2,
+        },
+        {
+          q: "90. Had I seen him there —.",
+          o: [
+            "I would talk to him",
+            "I would have talked to him",
+            "I would talked to him",
+            "I will talk to him",
+          ],
+          a: 1,
+        },
+      ];
+
+      quiz.sort(() => Math.random() - 0.5);
+
+      let index = 0,
+        score = 0;
+      const qBox = document.getElementById("question");
+      const optBox = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const current = document.getElementById("current");
+      const total = document.getElementById("total");
+
+      total.innerText = quiz.length;
+
+      function loadQ() {
+        const d = quiz[index];
+        qBox.innerText = d.q;
+        optBox.innerHTML = "";
+        nextBtn.style.display = "none";
+        current.innerText = index + 1;
+
+        d.o.forEach((op, i) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          div.innerText = op;
+          div.onclick = () => select(div, i);
+          optBox.appendChild(div);
+        });
+      }
+
+      function select(el, i) {
+        const correct = quiz[index].a;
+        const all = document.querySelectorAll(".option");
+        all.forEach((o) => (o.onclick = null));
+
+        if (i === correct) {
+          el.classList.add("correct");
+          score++;
+        } else {
+          el.classList.add("wrong");
+          all[correct].classList.add("correct");
+        }
+        nextBtn.style.display = "block";
+      }
+
+      nextBtn.onclick = () => {
+        index++;
+        if (index < quiz.length) loadQ();
+        else {
+          qBox.innerText = "Practice Completed 🎉";
+          optBox.innerHTML = `<div class="option correct">Score : ${score} / ${quiz.length}</div>`;
+          document.querySelector(".footer").innerText = "Well done!";
+        }
+      };
+
+      loadQ();
+    </script>
+  </body>
+</html>
